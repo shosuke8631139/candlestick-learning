@@ -212,7 +212,8 @@
     const SCENES = [
       {
         id: 0,
-        duration: 11,
+        audioSrc: "assets/audio/scene_0.mp3",
+        duration: 13.3,
         badge: "🚨 衝撃の事実！",
         badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
         headline: '株の勉強、本読んでも<br><span class="text-yellow-300 stroke-glow">全然勝てなくない!?</span>',
@@ -236,7 +237,8 @@
       },
       {
         id: 1,
-        duration: 11,
+        audioSrc: "assets/audio/scene_1.mp3",
+        duration: 15.8,
         badge: "🤖 AIと二人三脚！",
         badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
         headline: 'ないなら作ればいい！<br><span class="text-amber-300 stroke-glow">半日で教材アプリ爆誕</span>',
@@ -260,7 +262,8 @@
       },
       {
         id: 2,
-        duration: 12,
+        audioSrc: "assets/audio/scene_2.mp3",
+        duration: 16.0,
         badge: "🎨 動かして覚える！",
         badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
         headline: '教科書の暗記はゼロ！<br><span class="text-cyan-300 stroke-glow">動くローソク足クリエイター</span>',
@@ -284,7 +287,8 @@
       },
       {
         id: 3,
-        duration: 11,
+        audioSrc: "assets/audio/scene_3.mp3",
+        duration: 12.7,
         badge: "📖 大口の罠を暴く！",
         badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
         headline: 'プロ直伝の秘密兵器！<br><span class="text-emerald-300 stroke-glow">板読み×歩み値ラボ</span>',
@@ -308,7 +312,8 @@
       },
       {
         id: 4,
-        duration: 12,
+        audioSrc: "assets/audio/scene_4.mp3",
+        duration: 14.9,
         badge: "🥋 実戦で鍛える！",
         badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
         headline: 'ゲーム感覚で強くなる！<br><span class="text-purple-300 stroke-glow">トレード実践道場★</span>',
@@ -332,7 +337,8 @@
       },
       {
         id: 5,
-        duration: 11,
+        audioSrc: "assets/audio/scene_5.mp3",
+        duration: 12.6,
         badge: "🔧 最大の醍醐味！",
         badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/30",
         headline: '自分好みに大改造！<br><span class="text-pink-300 stroke-glow">無限チューニングの楽しさ</span>',
@@ -356,7 +362,8 @@
       },
       {
         id: 6,
-        duration: 11,
+        audioSrc: "assets/audio/scene_6.mp3",
+        duration: 13.3,
         badge: "⚡ 現場即応の装備！",
         badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
         headline: '虎の巻＆実績バッジ！<br><span class="text-amber-300 stroke-glow">スマホでどこでも復習</span>',
@@ -380,7 +387,8 @@
       },
       {
         id: 7,
-        duration: 12,
+        audioSrc: "assets/audio/scene_7.mp3",
+        duration: 12.0,
         badge: "🌟 今すぐ体験しよう！",
         badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
         headline: '自分で作って遊ぶのが<br><span class="text-emerald-300 stroke-glow">一番早い＆超楽しい！</span>',
@@ -478,23 +486,41 @@
       lucide.createIcons();
     }
 
-    // Web Speech API ナレーション
-    function speakText(text) {
-      if (!isSpeechEnabled || !window.speechSynthesis) return;
-      window.speechSynthesis.cancel(); // 前の音声を停止
+        // 高音質MP3ナレーションエンジン（クレジット表記不要・最高品質Azure Neural Voice）
+    let currentAudio = null;
 
-      const cleanText = text.replace(/「|」|『|』|【|】|👉|💥|🚨|🤖|⚡|🎨|📖|🥋|🔧|🌟/g, "");
-      const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = "ja-JP";
-      utter.rate = 1.15; // テンポ良く喋る
-      utter.pitch = 1.1; // 明るい声質
+    function playSceneAudio(idx) {
+      if (!isSpeechEnabled) return;
+      stopSceneAudio();
 
-      // 利用可能な日本語音声を探す
-      const voices = window.speechSynthesis.getVoices();
-      const jaVoice = voices.find(v => v.lang.includes("ja"));
-      if (jaVoice) utter.voice = jaVoice;
+      const s = SCENES[idx];
+      currentAudio = new Audio(s.audioSrc);
+      currentAudio.playbackRate = 1.0;
 
-      window.speechSynthesis.speak(utter);
+      currentAudio.play().catch(err => {
+        console.warn("Audio autoplay blocked or failed, falling back:", err);
+      });
+
+      // 音声終了時にまだ再生中なら次のシーンへ自動遷移
+      currentAudio.onended = () => {
+        if (isPlaying && currentSceneIdx === idx) {
+          if (currentSceneIdx < SCENES.length - 1) {
+            nextScene();
+          } else {
+            pauseVideo();
+            currentSceneIdx = 0;
+            renderScene(0);
+          }
+        }
+      };
+    }
+
+    function stopSceneAudio() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
     }
 
     function toggleNarration() {
@@ -502,10 +528,10 @@
       const btn = document.getElementById("narration-btn");
       if (isSpeechEnabled) {
         btn.className = "p-2 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30 transition";
-        speakText(SCENES[currentSceneIdx].narration);
+        if (isPlaying) playSceneAudio(currentSceneIdx);
       } else {
         btn.className = "p-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700 text-slate-500 hover:bg-slate-800 transition";
-        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        stopSceneAudio();
       }
       lucide.createIcons();
     }
@@ -530,7 +556,7 @@
 
       // ナレーション再生
       if (isPlaying) {
-        speakText(s.narration);
+        playSceneAudio(idx);
       }
 
       // プログレスバーの更新（過去シーンは100%、未来シーンは0%）
@@ -605,7 +631,7 @@
       initAudio();
       isPlaying = true;
       document.getElementById("play-icon").setAttribute("data-lucide", "pause");
-      speakText(SCENES[currentSceneIdx].narration);
+      playSceneAudio(currentSceneIdx);
       if (isBgmEnabled) startBgm();
       startPlayLoop();
       lucide.createIcons();
@@ -614,7 +640,7 @@
     function pauseVideo() {
       isPlaying = false;
       document.getElementById("play-icon").setAttribute("data-lucide", "play");
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopSceneAudio();
       stopBgm();
       if (animFrame) cancelAnimationFrame(animFrame);
       lucide.createIcons();
