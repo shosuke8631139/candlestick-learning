@@ -276,30 +276,28 @@
       {
         id: 0,
         audioSrc: "assets/audio/scene_0.mp3",
-        duration: 13.5,
-        badge: "🚨 衝撃の事実！",
-        badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
-        killerWords: ["本読んでも無理!?", "だから自作した!!"],
-        headline: '株の勉強、本読んでも<br><span class="text-yellow-300 stroke-glow">全然勝てなくない!?</span>',
-        narration: '「株の勉強しようと思って本を開いたけど…専門用語だらけでサッパリ分からん！って挫折したことありませんか？…だから私、自分で最強の学習ツール作っちゃいました！」',
-        bgGlow: "bg-rose-500/20",
+        duration: 9.3,
+        badge: "株の勉強の悩み",
+        badgeColor: "bg-slate-800 text-slate-200 border border-slate-700",
+        killerWords: ["本だとわかりにくい…"],
+        headline: '株の勉強って、本だと<br><span class="text-amber-300 stroke-glow">なかなか頭に入らなくないですか？</span>',
+        narration: '「株の勉強を始めようと思って本を読んだんですけど、静止画のチャートを見ても、正直あまりピンとこなかったんですよね。」',
+        bgGlow: "bg-amber-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-rose-500/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
               <img src="assets/screenshots/shot_hero.png" alt="実際のトップ画面" class="w-full h-full object-cover object-top">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
               
-              <!-- ❌ 難解な専門書スタンプ -->
-              <div class="absolute top-4 right-4 p-2 rounded-xl bg-red-600/90 text-white font-black text-xs shadow-xl transform rotate-6 border-2 border-white animate-pulse">
-                ❌ 専門用語だらけ
+              <div class="absolute top-4 right-4 p-2 rounded-xl bg-slate-900/90 text-amber-300 font-black text-xs shadow-xl border border-amber-400/60">
+                📖 本の静止画だと動きが分からない
               </div>
 
-              <!-- 💥 ないなら作った！バッジ -->
-              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-rose-500/80 shadow-2xl flex items-center gap-2">
-                <span class="text-2xl">💡</span>
+              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-slate-700 shadow-2xl flex items-center gap-2">
+                <span class="text-2xl">💭</span>
                 <div class="text-[11px] text-slate-200 text-left">
-                  <strong class="text-yellow-300 font-black">【教科書の暗記で溶かす理由】</strong><br>
-                  静止画じゃ「買いと売りの本気度」が分からない！
+                  <strong class="text-amber-300 font-black">【最初の壁】</strong><br>
+                  なぜ上がったのか、なぜ下がったのかが感覚で掴めない…
                 </div>
               </div>
             </div>
@@ -309,37 +307,34 @@
       {
         id: 1,
         audioSrc: "assets/audio/scene_1.mp3",
-        duration: 16.0,
-        badge: "🤖 AIと二人三脚！",
-        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-        killerWords: ["AIと対話して", "たった半日で完成!!"],
-        headline: 'ないなら作ればいい！<br><span class="text-amber-300 stroke-glow">半日で教材アプリ爆誕</span>',
-        narration: '「これ、AIと会話しながら、たった半日で中学生でも10分でわかるように一から作ったんです！『こんな機能が欲しい』って伝えるだけで、プロの思考ロジックがどんどん形になっていく…この感覚、マジで鳥肌モノです！」',
-        bgGlow: "bg-amber-500/20",
+        duration: 11.0,
+        badge: "AIと一緒につくる",
+        badgeColor: "bg-indigo-600/30 text-indigo-200 border border-indigo-500/40",
+        killerWords: ["実質1時間もかからず完成"],
+        headline: '「動かして学べるやつ作って」<br><span class="text-emerald-300 stroke-glow">1時間もかからず形になりました</span>',
+        narration: '「そこでAIに「スライダーで動かして体感できる教材作って」ってお願いしてみたら、実質1時間もかからずにサクッと形にしてくれたんです。」',
+        bgGlow: "bg-emerald-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-amber-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <img src="assets/screenshots/shot_mobile_menu.png" alt="実際のスマホ目次画面" class="w-full h-full object-cover object-top opacity-50 filter blur-[1px]">
+              <img src="assets/screenshots/shot_mobile_menu.png" alt="実際のスマホ目次画面" class="w-full h-full object-cover object-top opacity-35 blur-[1px]">
               
-              <!-- 🤖 AI共創プロンプト・チャットUIオーバーレイ -->
               <div class="absolute inset-0 p-3.5 flex flex-col justify-center space-y-2.5 z-20">
-                <!-- ユーザー発言 -->
                 <div class="flex items-start gap-1.5 self-end max-w-[90%]">
                   <div class="bg-indigo-600 text-white p-2.5 rounded-2xl rounded-tr-none text-xs font-black shadow-xl">
-                    💬「中学生でも10分でわかる動く株ツール作って！」
+                    💬「スライダーで動かして体感できる教材作って！」
                   </div>
                 </div>
-                <!-- AI応答 -->
                 <div class="flex items-start gap-2 self-start max-w-[90%]">
-                  <div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-amber-400 to-rose-500 flex items-center justify-center text-xs font-black shadow-lg shrink-0">🤖</div>
-                  <div class="bg-slate-900 text-slate-100 p-2.5 rounded-2xl rounded-tl-none border border-amber-400/80 text-xs font-black shadow-xl">
-                    ⚡「了解！四本値シミュレータ＆板読みラボを半日で構築完了しました🚀」
+                  <div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center text-xs font-black shadow-lg shrink-0">🤖</div>
+                  <div class="bg-slate-900 text-slate-100 p-2.5 rounded-2xl rounded-tl-none border border-emerald-400/70 text-xs font-black shadow-xl">
+                    ⚡「了解です！四本値シミュレータと練習ツールができました✨」
                   </div>
                 </div>
               </div>
 
-              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] shadow z-30">
-                AI × 個人開発の実践成果
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-900 border border-emerald-400 text-emerald-300 font-black text-[10px] shadow z-30">
+                💡 AI × 個人の気軽なものづくり
               </div>
             </div>
           </div>
@@ -348,33 +343,29 @@
       {
         id: 2,
         audioSrc: "assets/audio/scene_2.mp3",
-        duration: 16.0,
-        badge: "🎨 動かして覚える！",
-        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
-        killerWords: ["教科書の暗記ゼロ", "動かして一瞬体感!!"],
-        headline: '教科書の暗記はゼロ！<br><span class="text-cyan-300 stroke-glow">動くローソク足クリエイター</span>',
-        narration: '「まずこの『ローソク足クリエイター』！教科書の静止画じゃなくて、四本値をスライダーで自在に動かせるんです。『上ヒゲが長い＝上でプロに叩き落とされたサイン』っていう心理が、動かすから一瞬で体感できます！」',
+        duration: 11.5,
+        badge: "さわって体感",
+        badgeColor: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40",
+        killerWords: ["触るだけで直感理解"],
+        headline: '四本値を自分で動かすと<br><span class="text-cyan-300 stroke-glow">「なぜヒゲができるか」が一瞬でわかる</span>',
+        narration: '「スライダーで値段を動かすと、ローソク足のヒゲが伸びます。上がろうとした株が押し戻されたんだなって、触るだけで直感的に理解できます。」',
         bgGlow: "bg-cyan-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-cyan-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <!-- ズームインされたCanvas＆スライダーエリア -->
               <img src="assets/screenshots/shot_simulator.png" alt="ローソク足クリエイター実機" class="w-full h-full object-cover zoom-slider">
               
-              <!-- 赤丸フォーカスリング（スライダー部分） -->
               <div class="focus-ring" style="width: 140px; height: 50px; top: 38%; left: 28%;"></div>
               
-              <!-- 指差しアイコン -->
               <div class="pointer-hand absolute" style="top: 42%; left: 45%;">
                 <span class="text-3xl filter drop-shadow">👆</span>
               </div>
 
-              <!-- 💡 中学生向け用語サプリバブル -->
               <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/80 shadow-2xl flex items-center gap-2">
                 <span class="text-2xl">💡</span>
                 <div class="text-[11px] text-slate-200 text-left">
-                  <strong class="text-cyan-300 font-black">【上ヒゲ＝叩き落とされた跡】</strong><br>
-                  上がろうとした株をプロが売り浴びせた危険サイン！
+                  <strong class="text-cyan-300 font-black">【上ヒゲ＝押し戻された跡】</strong><br>
+                  上がろうとしたところを売りが押し返したサイン！
                 </div>
               </div>
             </div>
@@ -384,33 +375,29 @@
       {
         id: 3,
         audioSrc: "assets/audio/scene_3.mp3",
-        duration: 13.0,
-        badge: "📖 大口の罠を暴く！",
-        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-        killerWords: ["大口の罠を", "完全解剖!!"],
-        headline: 'プロ直伝の秘密兵器！<br><span class="text-emerald-300 stroke-glow">板読み×歩み値ラボ</span>',
-        narration: '「さらにヤバいのがこの『板読みラボ』！株価を動かす大口投資家の『見せ板』や『だまし上げ』の罠を、本物の市場と同じ板情報でポチポチ注文を出しながら安全に解剖できちゃうんです！」',
+        duration: 12.6,
+        badge: "安全にシミュレーション",
+        badgeColor: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40",
+        killerWords: ["ノーリスクで練習"],
+        headline: '本物の板情報でポチポチ試せる<br><span class="text-emerald-300 stroke-glow">大口の注文の様子もよく分かります</span>',
+        narration: '「板読みも、いきなり本番のお金をかけるのは怖いので、ポチポチ買い注文を試せる練習スペースを作ってもらいました。大口の買いの厚みもよく分かります。」',
         bgGlow: "bg-emerald-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-emerald-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <!-- 板情報の中央（気配値）にダイナミックズーム -->
               <img src="assets/screenshots/shot_orderbook.png" alt="板読みラボ実機画面" class="w-full h-full object-cover zoom-orderbook">
               
-              <!-- 赤丸フォーカスリング（厚い気配値部分） -->
               <div class="focus-ring" style="width: 170px; height: 60px; top: 32%; left: 24%;"></div>
               
-              <!-- ⚠️ 見せ板警告ラベル -->
-              <div class="absolute top-4 right-3 px-2 py-0.5 rounded-md bg-rose-600 text-white font-black text-[10px] shadow-lg animate-bounce">
-                ⚠️ 見せ板（ニセ注文）
+              <div class="absolute top-4 right-3 px-2 py-0.5 rounded-md bg-slate-900/90 text-emerald-300 font-black text-[10px] shadow border border-emerald-400/60">
+                📊 注文の厚みを可視化
               </div>
 
-              <!-- 💡 中学生向け用語サプリバブル -->
               <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-emerald-400/80 shadow-2xl flex items-center gap-2">
                 <span class="text-2xl">💡</span>
                 <div class="text-[11px] text-slate-200 text-left">
-                  <strong class="text-emerald-300 font-black">【見せ板＝買わせるための罠】</strong><br>
-                  大口が「買いが強い」と見せかけて売る手口！
+                  <strong class="text-emerald-300 font-black">【板情報＝買いと売りの行列】</strong><br>
+                  自分のペースで注文を出して板の動きを体験できる！
                 </div>
               </div>
             </div>
@@ -420,33 +407,29 @@
       {
         id: 4,
         audioSrc: "assets/audio/scene_4.mp3",
-        duration: 15.0,
-        badge: "🥋 実戦で鍛える！",
-        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-        killerWords: ["ゲーム感覚で", "無敗化を体得!!"],
-        headline: 'ゲーム感覚で強くなる！<br><span class="text-purple-300 stroke-glow">トレード実践道場★</span>',
-        narration: '「そして一番熱いのが『実践道場』！チャートが1本ずつ進む中、プロ直伝の『半分利確』や『負けない建値ストップ』をゲーム感覚で練習！規律スコアで自分の実力がランク判定されます！」',
+        duration: 10.4,
+        badge: "実践の練習",
+        badgeColor: "bg-purple-500/20 text-purple-300 border border-purple-500/40",
+        killerWords: ["明日が見えない状態でトレード"],
+        headline: '明日が見えない状態で進むチャート<br><span class="text-purple-300 stroke-glow">建値ストップの感覚もつかめる</span>',
+        narration: '「チャートを1本ずつ進めながら、損切りを建値まで引き上げる練習もできます。教科書を読むだけじゃ身につかない感覚ですよね。」',
         bgGlow: "bg-purple-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-purple-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <!-- 注文ボタンとチャートエリアにズームイン -->
               <img src="assets/screenshots/shot_dojo.png" alt="トレード実践道場実機画面" class="w-full h-full object-cover zoom-dojo">
               
-              <!-- 赤丸フォーカスリング（50%利確・建値ストップボタン） -->
-              <div class="focus-ring" style="width: 180px; height: 50px; top: 40%; left: 22%;"></div>
+              <div class="focus-ring" style="width: 150px; height: 50px; top: 48%; left: 26%;"></div>
               
-              <!-- 🏆 Sランク判定バッジ -->
-              <div class="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-yellow-400 text-slate-950 font-black text-xs shadow-xl animate-pulse">
-                🏆 規律 S RANK
+              <div class="absolute top-4 left-3 px-2 py-0.5 rounded-md bg-slate-900/90 text-purple-300 font-black text-[10px] shadow border border-purple-400/60">
+                📈 1本ずつ進む実戦チャート
               </div>
 
-              <!-- 💡 中学生向け用語サプリバブル -->
               <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-purple-400/80 shadow-2xl flex items-center gap-2">
                 <span class="text-2xl">💡</span>
                 <div class="text-[11px] text-slate-200 text-left">
-                  <strong class="text-purple-300 font-black">【建値ストップ＝負けゼロ化】</strong><br>
-                  損切りを買値に引き上げ、ノーリスクで走らせるプロ技！
+                  <strong class="text-purple-300 font-black">【建値ストップの練習】</strong><br>
+                  上がったら損切りラインを買値まで引き上げ、負けを無くす！
                 </div>
               </div>
             </div>
@@ -456,35 +439,34 @@
       {
         id: 5,
         audioSrc: "assets/audio/scene_5.mp3",
-        duration: 13.0,
-        badge: "🔧 最大の醍醐味！",
-        badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/30",
-        killerWords: ["自分専用に", "無限チューニング!!"],
-        headline: '自分好みに大改造！<br><span class="text-pink-300 stroke-glow">無限チューニングの楽しさ</span>',
-        narration: '「市販のアプリと何が違うって…『ここ、もっとこうしたいな』と思ったら、自分の弱点に合わせて何回でもチューニングできること！これぞ世界に一つだけのオリジナル相場ジムです！」',
+        duration: 10.9,
+        badge: "自分専用にできる",
+        badgeColor: "bg-pink-500/20 text-pink-300 border border-pink-500/40",
+        killerWords: ["AIのここが本当に便利"],
+        headline: '「損切り遅いから警告ブザーつけて」<br><span class="text-pink-300 stroke-glow">自分の弱点に合わせて何回でも手直し</span>',
+        narration: '「AIの何が便利って、「損切りが遅いから警告ブザーつけて」とか言えば、自分の弱点に合わせて何回でも手直しできるところなんです。」',
         bgGlow: "bg-pink-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-pink-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <img src="assets/screenshots/shot_pattern.png" alt="パターン解説実機画面" class="w-full h-full object-cover opacity-40 filter blur-[1px]">
+              <img src="assets/screenshots/shot_pattern.png" alt="パターン解説実機画面" class="w-full h-full object-cover opacity-30 blur-[1px]">
               
-              <!-- 🔧 チューニングカスタマイズUIオーバーレイ -->
               <div class="absolute inset-0 p-4 flex flex-col justify-center space-y-2 z-20">
-                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-pink-500/80 shadow-xl space-y-1.5">
+                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-pink-400/80 shadow-xl space-y-1.5">
                   <div class="flex justify-between items-center text-xs font-black text-pink-300">
-                    <span>🔧 弱点克服チューニング</span>
-                    <span class="text-[10px] text-emerald-400">リアルタイム反映</span>
+                    <span>🛠️ 自分の弱点に合わせた手直し</span>
+                    <span class="text-[10px] text-emerald-400">AIに話しかけるだけ</span>
                   </div>
                   <div class="space-y-1 text-[11px] text-slate-300 text-left">
-                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> 損切りが遅い ➔ 警告ブザーを自作</div>
-                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> だましが怖い ➔ 出来高透視マップ追加</div>
-                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> スマホで見たい ➔ 専用ボトムバー実装</div>
+                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> 損切りが遅い ➔ 警告ブザーを追加</div>
+                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> だましが不安 ➔ 出来高の目安を追加</div>
+                    <div class="flex items-center gap-1.5"><span class="text-pink-400 font-bold">▶</span> スマホで見たい ➔ ボタン配置を調整</div>
                   </div>
                 </div>
               </div>
 
-              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-black text-[10px] shadow z-30">
-                世界に一つだけの相場ジム
+              <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-900 border border-pink-400 text-pink-300 font-black text-[10px] shadow z-30">
+                自分に合わせた専用ツール
               </div>
             </div>
           </div>
@@ -493,26 +475,23 @@
       {
         id: 6,
         audioSrc: "assets/audio/scene_6.mp3",
-        duration: 13.5,
-        badge: "⚡ 現場即応の装備！",
-        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-        killerWords: ["スマホで即復習", "8大実績を制覇!!"],
-        headline: '虎の巻＆実績バッジ！<br><span class="text-amber-300 stroke-glow">スマホでどこでも復習</span>',
-        narration: '「スマホ用の固定バーから、いつでもプロ直伝の『出撃チートシート』をチラ見できるし、クイズ満点や道場クリアで8大実績バッジも集められる！スマホでどこでもサクサク学べます！」',
+        duration: 10.6,
+        badge: "いつでも手元で",
+        badgeColor: "bg-amber-500/20 text-amber-300 border border-amber-500/40",
+        killerWords: ["スキマ時間にサクッと確認"],
+        headline: 'スマホで見やすい配置にしてもらって<br><span class="text-amber-300 stroke-glow">スキマ時間にサクッと復習</span>',
+        narration: '「スマホでも見やすいように配置を変えてもらって、いつでも手元で復習できるようにしました。市販のツールにはない気楽さがあります。」',
         bgGlow: "bg-amber-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-amber-400/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <!-- チートシートと実績にズームイン -->
               <img src="assets/screenshots/shot_cheatsheet.png" alt="虎の巻チートシート実機画面" class="w-full h-full object-cover zoom-cheatsheet">
               
-              <!-- 赤丸フォーカスリング（買いの3大条件） -->
               <div class="focus-ring" style="width: 170px; height: 75px; top: 22%; left: 24%;"></div>
               
-              <!-- 🏆 実績アンロックバッジオーバーレイ -->
               <div class="absolute bottom-3 left-3 right-3 p-2 rounded-xl bg-slate-950/90 border border-amber-400/80 shadow-2xl flex items-center justify-between text-xs">
-                <span class="font-black text-amber-300">🏆 8大実績バッジ完備</span>
-                <span class="text-[10px] font-bold text-slate-300">ゲーム感覚で読了！</span>
+                <span class="font-black text-amber-300">📱 スマホ対応チートシート</span>
+                <span class="text-[10px] font-bold text-slate-300">スキマ時間にサッと確認</span>
               </div>
             </div>
           </div>
@@ -521,27 +500,28 @@
       {
         id: 7,
         audioSrc: "assets/audio/scene_7.mp3",
-        duration: 14.8,
-        badge: "🚀 学びの新しい形",
-        badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/30",
-        killerWords: ["学ぶためのツールは", "自分で創る時代へ!!"],
-        headline: '学ぶためのツールは<br><span class="text-indigo-300 stroke-glow">自分で創り出す時代へ</span>',
-        narration: '「いかがでしたでしょうか？既製品のアプリを使うだけでなく、AIと対話しながら自分専用の学習システムをゼロから創り出す。これこそが、一番深く、楽しく学べる新しい形です！」',
+        duration: 12.3,
+        badge: "AIのある生活",
+        badgeColor: "bg-indigo-500/20 text-indigo-300 border border-indigo-500/40",
+        killerWords: ["学ぶ道具を自分でつくる"],
+        headline: '何かを新しく勉強したいとき<br><span class="text-indigo-300 stroke-glow">AIで道具から作ってみるのもおすすめです</span>',
+        narration: '「何かを新しく勉強したいとき、AIを使えば自分にぴったりの道具が1時間で作れちゃいます。こういう使い方もできるので、本当におすすめです。」',
         bgGlow: "bg-indigo-500/20",
         renderVisual: () => `
-          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border-2 border-indigo-500/50 shadow-2xl overflow-hidden telop-pop">
+          <div class="relative w-full max-w-xs rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden telop-pop">
             <div class="relative h-64 overflow-hidden bg-slate-950">
-              <img src="assets/screenshots/shot_badges.png" alt="実績トロフィールーム実機画面" class="w-full h-full object-cover zoom-badges">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+              <img src="assets/screenshots/shot_badges.png" alt="実績トロフィールーム実機画面" class="w-full h-full object-cover opacity-20 filter blur-[1px]">
               
-              <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-indigo-500 text-white font-black text-[10px] shadow">
-                自作システム完備
-              </div>
-
-              <!-- 総括メッセージカード -->
-              <div class="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-slate-900/95 border border-indigo-400/80 shadow-2xl text-center space-y-1">
-                <div class="text-xs font-black text-indigo-300">「思考のロジック」を形にする醍醐味</div>
-                <div class="text-[10px] text-slate-300">AIと対話して、自分の弱点を克服するツールを具現化</div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center space-y-3 z-20">
+                <div class="text-4xl">🌱 🛠️</div>
+                <div class="text-base font-black text-white leading-snug">
+                  勉強したいものがあるときは、<br>
+                  <span class="text-amber-300">AIで道具から作ってみる</span>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed max-w-[220px]">
+                  既製品に自分を合わせるのではなく、<br>
+                  自分のペースに合った教材を創る面白さ。
+                </p>
               </div>
             </div>
           </div>
