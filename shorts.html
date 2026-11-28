@@ -60,14 +60,14 @@
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-0 sm:p-4 bg-gradient-to-br from-slate-950 via-indigo-950/40 to-slate-950">
 
-  <!-- ヘッダーリンク（PC表示時） -->
+  <!-- ヘッダー（PC表示時） -->
   <header class="w-full max-w-md hidden sm:flex items-center justify-between py-2 px-1 mb-2 text-xs">
-    <a href="index.html" class="flex items-center gap-1.5 text-slate-400 hover:text-white transition font-bold">
-      <i data-lucide="arrow-left" class="w-4 h-4"></i>
-      <span>本編学習アプリへ戻る</span>
-    </a>
-    <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-black tracking-wider uppercase">
-      Shorts Presentation Mode
+    <div class="flex items-center gap-1.5 text-slate-300 font-bold">
+      <span class="text-amber-400">⚡</span>
+      <span>自作チャート学習システム デモ紹介</span>
+    </div>
+    <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-black tracking-wider uppercase">
+      Concept Presentation
     </span>
   </header>
 
@@ -194,11 +194,11 @@
         </button>
       </div>
 
-      <!-- 本編アプリへの即移動ボタン -->
-      <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/20 transition transform hover:-translate-y-0.5">
-        <span>無料アプリで遊ぶ</span>
-        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-      </a>
+      <!-- プレゼンテーション表示バッジ（誘導リンクなし） -->
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+        <span>実践ツール紹介デモ</span>
+      </div>
     </div>
 
   </main>
