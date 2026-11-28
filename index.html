@@ -128,6 +128,13 @@
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- 🎬 1分半ショート動画ボタン -->
+        <a href="shorts.html" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition text-xs font-bold shrink-0 shadow-sm" title="1分半でわかる縦型ショート動画を見る">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5 text-rose-400 fill-rose-400/20"></i>
+          <span class="hidden sm:inline">1分半動画</span>
+          <span class="sm:hidden">動画</span>
+        </a>
+
         <!-- 虎の巻（チートシート）ボタン -->
         <button onclick="openCheatSheetModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition text-xs font-bold shrink-0" title="プロ直伝 相場出撃チートシート">
           <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
@@ -5434,6 +5441,15 @@
       </div>
 
       <!-- ナビゲーションリンク一覧 -->
+      <div class="px-3 pt-2">
+        <a href="shorts.html" class="p-2.5 rounded-xl bg-gradient-to-r from-rose-500/20 to-amber-500/20 border border-rose-500/30 text-rose-300 font-bold flex items-center justify-between hover:from-rose-500/30 hover:to-amber-500/30 transition text-xs mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🎬</span>
+            <span>中学生向け 1分半ショート動画</span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-black">再生</span>
+        </a>
+      </div>
       <div id="drawer-nav-list" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs">
         <!-- JSで全15セクションを動的描画 -->
       </div>

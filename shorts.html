@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>【1分半でわかる】中学生でもわかる！自分で作る株学習ツールの世界</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Outfit:wght@800;900&display=swap');
+    
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #050811;
+      overflow-x: hidden;
+    }
+
+    .telop-pop {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .bounce-badge {
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* TikTok風の文字縁取り */
+    .stroke-text {
+      text-shadow: 
+        -2px -2px 0 #000,  
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000,
+        0 4px 15px rgba(0,0,0,0.8);
+    }
+
+    .stroke-glow {
+      text-shadow: 
+        0 0 10px rgba(251, 191, 36, 0.6),
+        -2px -2px 0 #000,  
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+    }
+
+    /* プログレスバーのアニメーション */
+    .progress-fill {
+      transition: width 0.1s linear;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-0 sm:p-4 bg-gradient-to-br from-slate-950 via-indigo-950/40 to-slate-950">
+
+  <!-- ヘッダーリンク（PC表示時） -->
+  <header class="w-full max-w-md hidden sm:flex items-center justify-between py-2 px-1 mb-2 text-xs">
+    <a href="index.html" class="flex items-center gap-1.5 text-slate-400 hover:text-white transition font-bold">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      <span>本編学習アプリへ戻る</span>
+    </a>
+    <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-black tracking-wider uppercase">
+      Shorts Presentation Mode
+    </span>
+  </header>
+
+  <!-- スマホ風 9:16 コンテナ -->
+  <main class="relative w-full max-w-[420px] h-[100dvh] sm:h-[840px] bg-slate-950 sm:rounded-[40px] shadow-2xl sm:border-[6px] sm:border-slate-800 flex flex-col overflow-hidden">
+    
+    <!-- ダイナミックアイランド風ノッチ（装飾） -->
+    <div class="absolute top-2 left-1/2 -translate-x-1/2 w-28 h-4 bg-slate-900 rounded-full z-40 hidden sm:flex items-center justify-center">
+      <div class="w-2.5 h-2.5 rounded-full bg-slate-950 mr-2 border border-slate-800"></div>
+      <div class="w-2 h-2 rounded-full bg-slate-800"></div>
+    </div>
+
+    <!-- 上部タイムラインプログレスバー（ストーリー風） -->
+    <div class="absolute top-0 left-0 right-0 z-40 p-3 pt-3 flex gap-1">
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-0" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-1" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-2" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-3" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-4" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-5" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-6" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="h-1 flex-1 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="story-progress-7" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- 上部オーバーレイ情報 -->
+    <div class="absolute top-6 left-0 right-0 z-30 px-4 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center shadow-lg text-white font-black text-sm">
+          📈
+        </div>
+        <div>
+          <div class="font-black text-white text-xs drop-shadow">ローソク足探検隊【公式】</div>
+          <div class="text-[10px] text-amber-300 font-bold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>中学生でもわかる株ツール紹介</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右上コントロール（音声＆録画） -->
+      <div class="flex items-center gap-1.5">
+        <button id="narration-btn" onclick="toggleNarration()" class="p-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700 text-amber-300 hover:bg-slate-800 transition" title="ナレーション音声 ON/OFF">
+          <i data-lucide="volume-2" id="narration-icon" class="w-4 h-4"></i>
+        </button>
+        <button id="bgm-btn" onclick="toggleBgm()" class="p-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700 text-cyan-400 hover:bg-slate-800 transition" title="BGM ON/OFF">
+          <i data-lucide="music" id="bgm-icon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         メインステージ（全8シーンのアニメーション描画エリア）
+    ======================================================== -->
+    <div id="video-stage" class="relative flex-1 w-full h-full flex flex-col justify-between p-5 pt-20 pb-24 overflow-hidden select-none">
+      
+      <!-- 背景装飾グリッド＆グラデーション -->
+      <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none"></div>
+      <div id="stage-bg-glow" class="absolute -top-32 -left-32 w-80 h-80 rounded-full bg-rose-500/10 blur-3xl pointer-events-none transition-all duration-700"></div>
+
+      <!-- シーン上部：メインタイトル・バッジ -->
+      <div class="relative z-10 space-y-2">
+        <div id="scene-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-black shadow-lg">
+          🚨 衝撃の事実！
+        </div>
+        <h2 id="scene-headline" class="text-2xl sm:text-3xl font-black text-white stroke-text leading-tight tracking-tight">
+          株の勉強、本読んでも<br><span class="text-yellow-300 stroke-glow">全然勝てなくない!?</span>
+        </h2>
+      </div>
+
+      <!-- シーン中央：動的ビジュアルカード（各シーンで切替） -->
+      <div id="scene-visual-container" class="relative z-10 w-full flex-1 my-3 flex items-center justify-center">
+        <!-- JSでシーンごとの動的コンテンツを注入 -->
+      </div>
+
+      <!-- シーン下部：TikTok風ビッグテロップ -->
+      <div class="relative z-20 space-y-2">
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 shadow-2xl">
+          <div class="text-[11px] font-bold text-slate-400 flex items-center justify-between mb-1">
+            <span class="flex items-center gap-1 text-amber-400">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+              <span>解説ナレーション</span>
+            </span>
+            <span id="scene-time-indicator" class="font-mono text-slate-500">0:00 / 1:30</span>
+          </div>
+          <p id="scene-narration-text" class="text-sm sm:text-base font-black text-white leading-snug">
+            「株の勉強しようと思って本を開いたけど…専門用語だらけでサッパリ分からん！って挫折したことありませんか？」
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================
+         最下部：操作バー（再生・停止・シーク・リンク）
+    ======================================================== -->
+    <div class="absolute bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-slate-800 px-4 py-3 flex items-center justify-between">
+      
+      <!-- シーンジャンプ＆再生ボタン -->
+      <div class="flex items-center gap-2">
+        <button onclick="prevScene()" class="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white transition">
+          <i data-lucide="skip-back" class="w-4 h-4"></i>
+        </button>
+        <button id="play-pause-btn" onclick="togglePlayPause()" class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition">
+          <i data-lucide="play" id="play-icon" class="w-5 h-5 fill-white"></i>
+        </button>
+        <button onclick="nextScene()" class="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white transition">
+          <i data-lucide="skip-forward" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 本編アプリへの即移動ボタン -->
+      <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs shadow-md shadow-emerald-500/20 transition transform hover:-translate-y-0.5">
+        <span>無料アプリで遊ぶ</span>
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ========================================================
+       スクリプト：動画タイムライン・ナレーション・アニメーション
+  ======================================================== -->
+  <script>
+    // 90秒（1分半）全8シーンの定義
+    const SCENES = [
+      {
+        id: 0,
+        duration: 11, // 秒
+        badge: "🚨 衝撃の事実！",
+        badgeColor: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+        headline: '株の勉強、本読んでも<br><span class="text-yellow-300 stroke-glow">全然勝てなくない!?</span>',
+        narration: '「株の勉強しようと思って本を開いたけど…専門用語だらけでサッパリ分からん！って挫折したことありませんか？…だから私、自分で最強の学習ツール作っちゃいました！」',
+        bgGlow: "bg-rose-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-5 rounded-3xl bg-slate-900/90 border-2 border-rose-500/40 shadow-2xl text-center space-y-4 telop-pop">
+            <div class="text-6xl animate-bounce">📚💥</div>
+            <div class="space-y-1">
+              <div class="text-xs text-rose-400 font-bold">教科書の壁</div>
+              <div class="text-lg font-black text-white">「ゴールデンクロス？三尊？」</div>
+              <div class="text-xs text-slate-400">暗記しても実際のチャートで溶かす理由…</div>
+            </div>
+            <div class="py-2 px-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 font-extrabold text-xs">
+              👉 静止画の教科書じゃ『本気度』が分からない！
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 1,
+        duration: 11,
+        badge: "🤖 AIと二人三脚！",
+        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+        headline: 'ないなら作ればいい！<br><span class="text-amber-300 stroke-glow">半日で教材アプリ爆誕</span>',
+        narration: '「これ、AIと会話しながら、たった半日で中学生でも10分でわかるように一から作ったんです！『こんな機能が欲しい』って伝えるだけで、プロの思考ロジックがどんどん形になっていく…この感覚、マジで鳥肌モノです！」',
+        bgGlow: "bg-amber-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-5 rounded-3xl bg-gradient-to-b from-indigo-950/60 to-slate-900 border-2 border-amber-400/40 shadow-2xl text-center space-y-4 telop-pop">
+            <div class="flex justify-center items-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-3xl shadow-lg">⚡</div>
+              <div class="text-2xl text-slate-400">➔</div>
+              <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400 flex items-center justify-center text-3xl shadow-lg">📈</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-amber-300">自分専用の学習環境</div>
+              <div class="text-base font-black text-white mt-1">「自分の疑問」をそのままツール化！</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+              <div class="p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200">完全無料</div>
+              <div class="p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-amber-300">単一HTMLで完結</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        duration: 12,
+        badge: "🎨 動かして覚える！",
+        badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
+        headline: '教科書の暗記はゼロ！<br><span class="text-cyan-300 stroke-glow">動くローソク足クリエイター</span>',
+        narration: '「まずこの『ローソク足クリエイター』！教科書の静止画じゃなくて、四本値をスライダーで自在に動かせるんです。『上ヒゲが長い＝上でプロに叩き落とされたサイン』っていう心理が、動かすから一瞬で体感できます！」',
+        bgGlow: "bg-cyan-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-4 rounded-3xl bg-slate-900 border-2 border-cyan-500/40 shadow-2xl space-y-3 telop-pop">
+            <div class="flex items-center justify-between text-xs font-bold text-cyan-400 border-b border-slate-800 pb-2">
+              <span>四本値シミュレータ</span>
+              <span class="text-rose-400">上ヒゲピンバー</span>
+            </div>
+            <!-- ローソク足ビジュアル -->
+            <div class="flex justify-center items-center py-2">
+              <svg width="80" height="120" viewBox="0 0 80 120">
+                <line x1="40" y1="10" x2="40" y2="110" stroke="#f43f5e" stroke-width="4"/>
+                <rect x="25" y="75" width="30" height="25" fill="#f43f5e" rx="4"/>
+              </svg>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-950/30 border border-rose-500/30 text-center text-xs">
+              <span class="font-black text-rose-400">💥 上値で猛烈な売り浴びせ！</span>
+              <div class="text-[10px] text-slate-400 mt-0.5">「買ったら即死亡」の形を指先で再現</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        duration: 11,
+        badge: "📖 大口の罠を暴く！",
+        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+        headline: 'プロ直伝の秘密兵器！<br><span class="text-emerald-300 stroke-glow">板読み×歩み値ラボ</span>',
+        narration: '「さらにヤバいのがこの『板読みラボ』！株価を動かす大口投資家の『見せ板』や『だまし上げ』の罠を、本物の市場と同じ板情報でポチポチ注文を出しながら安全に解剖できちゃうんです！」',
+        bgGlow: "bg-emerald-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-3.5 rounded-3xl bg-slate-900 border-2 border-emerald-500/40 shadow-2xl space-y-2.5 telop-pop">
+            <div class="flex justify-between items-center text-xs font-bold border-b border-slate-800 pb-2">
+              <span class="text-emerald-400">東証板情報 リアルタイム透視</span>
+              <span class="text-amber-400 text-[10px]">見せ板点滅中</span>
+            </div>
+            <!-- 板のミニチュア -->
+            <div class="space-y-1 text-[11px] font-mono">
+              <div class="flex justify-between p-1 rounded bg-rose-950/20 text-rose-300">
+                <span>売り板 2,010円</span>
+                <span class="font-bold">45,000株 (厚い壁)</span>
+              </div>
+              <div class="flex justify-between p-1 rounded bg-slate-800 font-black text-amber-300 border border-amber-500/30">
+                <span>現在値 2,005円</span>
+                <span>出来高急増中 🔥</span>
+              </div>
+              <div class="flex justify-between p-1 rounded bg-emerald-950/20 text-emerald-300">
+                <span>買い板 2,000円</span>
+                <span class="font-bold">88,000株 (見せ板!?)</span>
+              </div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-950 text-center text-[10px] text-slate-300 font-bold">
+              成行買い・売りをワンタップで約定体験！
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        duration: 12,
+        badge: "🥋 実戦で鍛える！",
+        badgeColor: "bg-purple-500/20 text-purple-300 border-purple-500/30",
+        headline: 'ゲーム感覚で強くなる！<br><span class="text-purple-300 stroke-glow">トレード実践道場★</span>',
+        narration: '「そして一番熱いのが『実践道場』！チャートが1本ずつ進む中、プロ直伝の『半分利確』や『負けない建値ストップ』をゲーム感覚で練習！規律スコアで自分の実力がランク判定されます！」',
+        bgGlow: "bg-purple-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-4 rounded-3xl bg-slate-900 border-2 border-purple-500/40 shadow-2xl space-y-3 telop-pop">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-purple-400">Mission 1：2,000円の壁</span>
+              <span class="px-2 py-0.5 rounded-full bg-yellow-400/20 text-yellow-300 font-black text-[10px]">S RANK</span>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-1">
+              <div class="text-[10px] text-slate-400">トータル獲得損益</div>
+              <div class="text-2xl font-black text-emerald-400 font-mono">+128,000 円</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+              <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-300">💰 50%利確</div>
+              <div class="p-2 rounded-xl bg-sky-500/20 border border-sky-500/30 text-sky-300">🛡️ 建値ストップ</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        duration: 11,
+        badge: "🔧 最大の醍醐味！",
+        badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/30",
+        headline: '自分好みに大改造！<br><span class="text-pink-300 stroke-glow">無限チューニングの楽しさ</span>',
+        narration: '「市販のアプリと何が違うって…『ここ、もっとこうしたいな』と思ったら、自分の弱点に合わせて何回でもチューニングできること！これぞ世界に一つだけのオリジナル相場ジムです！」',
+        bgGlow: "bg-pink-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-5 rounded-3xl bg-gradient-to-tr from-slate-950 via-slate-900 to-indigo-950 border-2 border-pink-500/40 shadow-2xl text-center space-y-3 telop-pop">
+            <div class="text-5xl animate-pulse">🛠️✨</div>
+            <div class="font-black text-base text-white">「自分の弱点」に合わせて<br>ルールも指標も改造できる！</div>
+            <ul class="text-[11px] text-slate-300 space-y-1 text-left px-2">
+              <li class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> 損切りが遅い → 警告ブザー追加</li>
+              <li class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> 出来高が見たい → 透視マップ追加</li>
+              <li class="flex items-center gap-1.5"><span class="text-emerald-400 font-bold">✓</span> スマホで見たい → 専用ボトムバー追加</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        duration: 11,
+        badge: "⚡ 現場即応の装備！",
+        badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+        headline: '虎の巻＆実績バッジ！<br><span class="text-amber-300 stroke-glow">スマホでどこでも復習</span>',
+        narration: '「スマホ用の固定バーから、いつでもプロ直伝の『出撃チートシート』をチラ見できるし、クイズ満点や道場クリアで8大実績バッジも集められる！スマホでどこでもサクサク学べます！」',
+        bgGlow: "bg-amber-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-4 rounded-3xl bg-slate-900 border-2 border-amber-500/40 shadow-2xl space-y-3 telop-pop">
+            <div class="flex items-center justify-between text-xs font-bold text-amber-400">
+              <span>⚡ 相場出撃チートシート</span>
+              <span class="text-indigo-400">🏆 実績 8/8</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-lg">🌱</div>
+              <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-lg">🔍</div>
+              <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-lg">🥋</div>
+              <div class="p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-lg">👑</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300 leading-snug">
+              📱 <strong>スマホ最適化：</strong>固定ボトムバーで指一本で瞬間移動！移動中の復習も完璧！
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        duration: 12,
+        badge: "🌟 今すぐ体験しよう！",
+        badgeColor: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+        headline: '自分で作って遊ぶのが<br><span class="text-emerald-300 stroke-glow">一番早い＆超楽しい！</span>',
+        narration: '「株の勉強は、見るだけより『自分で作って動かす』のが一番楽しいし身につく！この無料ツール、プロフのリンクから誰でも今すぐ遊べるので、ぜひ触ってみてください！」',
+        bgGlow: "bg-emerald-500/20",
+        renderVisual: () => `
+          <div class="relative w-full max-w-xs p-5 rounded-3xl bg-gradient-to-b from-emerald-950/40 via-slate-900 to-slate-950 border-2 border-emerald-400 shadow-2xl text-center space-y-3 telop-pop">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-3xl shadow-xl shadow-emerald-500/30">
+              🚀
+            </div>
+            <div>
+              <div class="text-xs font-black tracking-widest text-emerald-400 uppercase">完全無料＆インストール不要</div>
+              <div class="text-xl font-black text-white mt-1">ローソク足探検隊</div>
+              <div class="text-xs text-slate-400 mt-1">中学生でも10分でわかる！</div>
+            </div>
+            <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/30 hover:scale-105 transition transform">
+              <span>今すぐ無料で体験する</span>
+              <span>👉</span>
+            </a>
+          </div>
+        `
+      }
+    ];
+
+    // 再生状態
+    let currentSceneIdx = 0;
+    let isPlaying = false;
+    let sceneTimer = null;
+    let sceneStartTime = 0;
+    let currentElapsed = 0;
+    let isSpeechEnabled = true;
+    let isBgmEnabled = false;
+
+    // Web Audio BGM シンセサイザー
+    let audioCtx = null;
+    let bgmInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playBgmNote(freq, dur, type = "sine", gainVal = 0.05) {
+      if (!isBgmEnabled || !audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function startBgm() {
+      initAudio();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (bgmInterval) clearInterval(bgmInterval);
+
+      // 軽快なローファイ/ペンタトニックコード進行
+      const melody = [523.25, 659.25, 783.99, 987.77, 880.00, 659.25, 587.33, 523.25];
+      let step = 0;
+      bgmInterval = setInterval(() => {
+        if (!isPlaying || !isBgmEnabled) return;
+        playBgmNote(melody[step % melody.length], 0.35, "sine", 0.04);
+        if (step % 2 === 0) playBgmNote(261.63, 0.4, "triangle", 0.06);
+        step++;
+      }, 350);
+    }
+
+    function stopBgm() {
+      if (bgmInterval) {
+        clearInterval(bgmInterval);
+        bgmInterval = null;
+      }
+    }
+
+    function toggleBgm() {
+      isBgmEnabled = !isBgmEnabled;
+      const btn = document.getElementById("bgm-btn");
+      const icon = document.getElementById("bgm-icon");
+      if (isBgmEnabled) {
+        btn.className = "p-2 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 hover:bg-cyan-500/30 transition";
+        startBgm();
+      } else {
+        btn.className = "p-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700 text-slate-500 hover:bg-slate-800 transition";
+        stopBgm();
+      }
+      lucide.createIcons();
+    }
+
+    // Web Speech API ナレーション
+    function speakText(text) {
+      if (!isSpeechEnabled || !window.speechSynthesis) return;
+      window.speechSynthesis.cancel(); // 前の音声を停止
+
+      const cleanText = text.replace(/「|」|『|』|【|】|👉|💥|🚨|🤖|⚡|🎨|📖|🥋|🔧|🌟/g, "");
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "ja-JP";
+      utter.rate = 1.15; // テンポ良く喋る
+      utter.pitch = 1.1; // 明るい声質
+
+      // 利用可能な日本語音声を探す
+      const voices = window.speechSynthesis.getVoices();
+      const jaVoice = voices.find(v => v.lang.includes("ja"));
+      if (jaVoice) utter.voice = jaVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleNarration() {
+      isSpeechEnabled = !isSpeechEnabled;
+      const btn = document.getElementById("narration-btn");
+      if (isSpeechEnabled) {
+        btn.className = "p-2 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 hover:bg-amber-500/30 transition";
+        speakText(SCENES[currentSceneIdx].narration);
+      } else {
+        btn.className = "p-2 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700 text-slate-500 hover:bg-slate-800 transition";
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+      }
+      lucide.createIcons();
+    }
+
+    // シーン描画
+    function renderScene(idx) {
+      const s = SCENES[idx];
+      currentSceneIdx = idx;
+
+      // バッジと見出し
+      const badge = document.getElementById("scene-badge");
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black shadow-lg ${s.badgeColor}`;
+      badge.innerText = s.badge;
+
+      document.getElementById("scene-headline").innerHTML = s.headline;
+      document.getElementById("scene-narration-text").innerText = s.narration;
+      document.getElementById("stage-bg-glow").className = `absolute -top-32 -left-32 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-700 ${s.bgGlow}`;
+
+      // ビジュアル注入
+      const container = document.getElementById("scene-visual-container");
+      container.innerHTML = s.renderVisual();
+
+      // ナレーション再生
+      if (isPlaying) {
+        speakText(s.narration);
+      }
+
+      // プログレスバーの更新（過去シーンは100%、未来シーンは0%）
+      SCENES.forEach((sc, i) => {
+        const bar = document.getElementById(`story-progress-${i}`);
+        if (bar) {
+          if (i < idx) bar.style.width = "100%";
+          else if (i > idx) bar.style.width = "0%";
+        }
+      });
+
+      updateTimeIndicator();
+      lucide.createIcons();
+    }
+
+    function updateTimeIndicator() {
+      let passedSeconds = 0;
+      for (let i = 0; i < currentSceneIdx; i++) {
+        passedSeconds += SCENES[i].duration;
+      }
+      passedSeconds += Math.floor(currentElapsed);
+      const totalSec = SCENES.reduce((acc, c) => acc + c.duration, 0);
+
+      const m = Math.floor(passedSeconds / 60);
+      const s = passedSeconds % 60;
+      const tm = Math.floor(totalSec / 60);
+      const ts = totalSec % 60;
+      document.getElementById("scene-time-indicator").innerText = 
+        `${m}:${s.toString().padStart(2, '0')} / ${tm}:${ts.toString().padStart(2, '0')}`;
+    }
+
+    // 再生ループ
+    let animFrame = null;
+    function startPlayLoop() {
+      sceneStartTime = performance.now();
+      const currentDuration = SCENES[currentSceneIdx].duration * 1000;
+
+      function tick(now) {
+        if (!isPlaying) return;
+        const elapsed = (now - sceneStartTime) + (currentElapsed * 1000);
+        const pct = Math.min(100, (elapsed / currentDuration) * 100);
+
+        const activeBar = document.getElementById(`story-progress-${currentSceneIdx}`);
+        if (activeBar) activeBar.style.width = `${pct}%`;
+
+        currentElapsed = elapsed / 1000;
+        updateTimeIndicator();
+
+        if (elapsed >= currentDuration) {
+          currentElapsed = 0;
+          if (currentSceneIdx < SCENES.length - 1) {
+            currentSceneIdx++;
+            renderScene(currentSceneIdx);
+            sceneStartTime = performance.now();
+            animFrame = requestAnimationFrame(tick);
+          } else {
+            // 全シーン終了
+            pauseVideo();
+            currentSceneIdx = 0;
+            currentElapsed = 0;
+            renderScene(0);
+          }
+        } else {
+          animFrame = requestAnimationFrame(tick);
+        }
+      }
+
+      animFrame = requestAnimationFrame(tick);
+    }
+
+    function playVideo() {
+      initAudio();
+      isPlaying = true;
+      document.getElementById("play-icon").setAttribute("data-lucide", "pause");
+      speakText(SCENES[currentSceneIdx].narration);
+      if (isBgmEnabled) startBgm();
+      startPlayLoop();
+      lucide.createIcons();
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      document.getElementById("play-icon").setAttribute("data-lucide", "play");
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopBgm();
+      if (animFrame) cancelAnimationFrame(animFrame);
+      lucide.createIcons();
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) pauseVideo();
+      else playVideo();
+    }
+
+    function nextScene() {
+      if (currentSceneIdx < SCENES.length - 1) {
+        currentElapsed = 0;
+        renderScene(currentSceneIdx + 1);
+        if (isPlaying) {
+          sceneStartTime = performance.now();
+        }
+      }
+    }
+
+    function prevScene() {
+      if (currentSceneIdx > 0) {
+        currentElapsed = 0;
+        renderScene(currentSceneIdx - 1);
+        if (isPlaying) {
+          sceneStartTime = performance.now();
+        }
+      }
+    }
+
+    // 初期化
+    document.addEventListener("DOMContentLoaded", () => {
+      renderScene(0);
+      lucide.createIcons();
+
+      // 初回クリック時に音声を許可する
+      window.addEventListener("click", () => {
+        initAudio();
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>
